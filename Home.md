@@ -34,7 +34,7 @@ To import this into your own project just add the plugin jar file as a library i
  
 **USE CAUTION**
  
-You will have access to every method when you import it as a library which can be confusing to understand the entire project however I have added a API section at the bottom of the main class (ClassicMain.java) they will handle everything you need and should have more than enough for you to do or add anything you want, here are the method names and what they will give you
+You will have access to every method when you import it as a library which can be confusing to understand the entire project however I have added a API section at the bottom of the main class (ClassicMain.java) they will handle everything you need and should have more than enough for you to do or add anything you want, here are the method names and what they will give you, this addon is there so that it is almost impossible for you to incorrectly integrate into the plugin as all of the methods have already been tested and work with the rest of the plugin
  
 getPlayersInQueue = Returns an array list of all players currently in queue without the classicqueue.donor permission
 
