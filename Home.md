@@ -5,8 +5,20 @@ Welcome to the ClassicQueueLITE wiki!
 ex. /join skyblock
 
 **Permissions**
+
 Donor Queue
 classicqueue.donor
+
+
+
+
+
+
+
+
+
+
+
 
 **API access**
 
@@ -16,6 +28,7 @@ classicqueue.donor
 To import this into your own project just add the plugin jar file as a library into your IntelliJ project.
 
 **USE CAUTION**
+
 You will have access to every method when you import it as a library which can be confusing to understand the entire project however I have added a API section at the bottom of the main class (ClassicMain.java) they will handle everything you need and should have more than enough for you to do or add anything you want, here are the method names and what they will give you
 
 getPlayersInQueue = Returns an array list of all players currently in queue without the classicqueue.donor permission
@@ -35,3 +48,69 @@ addPlayerToQueue(ProxiedPlayer, String Target) = Adds a player to queue (This wi
 removePlayerFromQueue(ProxiedPlayer) = Will remove a non-donor or donor player along with their server target from the array lists, ensuring the array lists stay synchronized.
 
 isPlayerInQueue(ProxiedPlayer) = returns a boolean, true = player is in queue, false = player is not in queue.
+
+
+`    public ArrayList getPlayersInQueue(){
+        return regularQueuedPlayers;
+    }
+    public ArrayList getPlayersTargets(){
+        return regularQueueTargets;
+    }
+    public ArrayList getDonorPlayersInQueue(){
+        return donorQueuedPlayers;
+    }
+    public ArrayList getDonorPlayersTargets(){
+        return donorQueueTargets;
+    }
+    public int getRegularPlayerQueuePos(ProxiedPlayer player){
+        for(int i = 0; i <= regularQueuedPlayers.size(); i++){
+            if(regularQueuedPlayers.get(i).equals(player)){
+                return i;
+            }
+        }
+        return -1;
+    }
+    public int getDonorPlayerQueuePos(ProxiedPlayer player){
+        for(int i = 0; i <= donorQueuedPlayers.size(); i++){
+            if(donorQueuedPlayers.get(i).equals(player)){
+                return i;
+            }
+        }
+        return -1;
+    }
+    public String getRegularPlayerTarget(ProxiedPlayer player){
+        return regularQueueTargets.get(getRegularPlayerQueuePos(player));
+    }
+    public String getDonorPlayerTarget(ProxiedPlayer player){
+        return donorQueueTargets.get(getDonorPlayerQueuePos(player));
+    }
+    public void addPlayerToQueue(ProxiedPlayer player, String serverTarget){
+        enterQueue(player, serverTarget);
+    }
+    public void removePlayerFromQueue(ProxiedPlayer player){
+        for(int i = 0; regularQueuedPlayers.size() >= i ; i++){
+            if(regularQueuedPlayers.get(i).equals(player)){
+                regularQueuedPlayers.remove(i);
+                regularQueueTargets.remove(i);
+            }
+        }
+        for(int i = 0; donorQueuedPlayers.size() >= i; i++){
+            if(donorQueuedPlayers.get(i).equals(player)){
+                donorQueuedPlayers.remove(i);
+                donorQueueTargets.remove(i);
+            }
+        }
+    }
+    public boolean isPlayerInQueue(ProxiedPlayer player){
+        for(int i = 0; regularQueuedPlayers.size() >= i ; i++){
+            if(regularQueuedPlayers.get(i).equals(player)){
+                return true;
+            }
+        }
+        for(int i = 0; donorQueuedPlayers.size() >= i; i++){
+            if(donorQueuedPlayers.get(i).equals(player)){
+                return true;
+            }
+        }
+        return false;
+    }`
