@@ -24,6 +24,11 @@ classicqueue.donor
  
 **Vocab**
 - Target/Server Target = The server a player is wanting to join or has queued to join.
+
+**Array List Design**
+There are 4 Array Lists that are used for everything player wise, they are paired with one another and kept in synch with their adjacent pair.
+- regularQueuedPlayers & regularQueueTargets
+- donorQueuedPlayers & donorQueueTargets
  
 To import this into your own project just add the plugin jar file as a library into your IntelliJ project.
  
